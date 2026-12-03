@@ -1,7 +1,7 @@
 /* Appli Terrain – tableau de suivi, protocoles, documents. Fonctionne hors ligne.
    Toutes les données restent dans l'iPad (IndexedDB). Aucun envoi vers un serveur. */
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -651,7 +651,7 @@ async function viewMaj() {
   const tpl = S.defs.map((d) => '<span class="badge ' + (hasTemplate(d.code) ? 'ok' : 'grey') + '">' + esc(d.code) + (hasTemplate(d.code) ? ' ✓' : '') + '</span>').join(' ');
   $('#view').innerHTML = '<div class="col" style="max-width:900px;gap:16px">' +
     '<div class="card col"><h2>1. Choisir les fichiers</h2><p style="margin:0">Touche le bouton, puis dans <b>Parcourir → OneDrive</b> va dans ton dossier <b>tableau de suivis de chantier</b>. Choisis <b>Chantiers_mobile.xlsx</b> et tous les PDF utiles (DET, dispositifs, plans, interdictions, formulaires). Tu peux en sélectionner plusieurs d’un coup avec « Sélectionner ».</p>' +
-    '<label class="btn acc big" style="cursor:pointer">Choisir des fichiers<input id="imp" type="file" multiple accept=".xlsx,.xls,.pdf,application/pdf" style="display:none"></label>' +
+    '<label class="btn acc big" style="cursor:pointer;position:relative;overflow:hidden">Choisir des fichiers<input id="imp" type="file" multiple aria-label="Choisir des fichiers" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:200px;cursor:pointer"></label>' +
     '<div id="impRes"></div></div>' +
     '<div class="card col"><h2>Comment l’appli range les PDF</h2><div class="muted" style="font-size:14px;line-height:1.5">• Le nom contient le <b>n° de chantier, de dispositif ou de DET</b> → rattaché à ce chantier. Avec « DET » dans le nom → bouton « Ouvrir la DET » ; avec « dispo » → « Ouvrir le dispositif » ; avec « plan » → plan.<br>• Le nom contient <b>F-SV 0040…0046</b> ou « blocage » → formulaire vierge officiel, utilisé pour créer le PDF rempli.<br>• Le reste va dans Documents. Tu peux toujours corriger avec « Ranger ».</div><div>' + tpl + '</div></div>' +
     '<div class="card col"><h2>Réglages</h2><div class="grid2"><label class="f">Mon nom (CS)<input data-set="nom" value="' + esc(S.set.nom) + '"></label><label class="f">Mon téléphone<input data-set="tel" inputmode="tel" value="' + esc(S.set.tel) + '"></label></div>' +
