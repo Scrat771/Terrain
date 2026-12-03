@@ -1,7 +1,7 @@
 /* Appli Terrain – tableau de suivi, protocoles, documents. Fonctionne hors ligne.
    Toutes les données restent dans l'iPad (IndexedDB). Aucun envoi vers un serveur. */
 'use strict';
-const VERSION = '1.0.4';
+const VERSION = '1.0.5';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -656,7 +656,7 @@ async function viewMaj() {
     '<div class="card col"><h2>Comment l’appli range les PDF</h2><div class="muted" style="font-size:14px;line-height:1.5">• Le nom contient le <b>n° de chantier, de dispositif ou de DET</b> → rattaché à ce chantier. Avec « DET » dans le nom → bouton « Ouvrir la DET » ; avec « dispo » → « Ouvrir le dispositif » ; avec « plan » → plan.<br>• Le nom contient <b>F-SV 0040…0046</b> ou « blocage » → formulaire vierge officiel, utilisé pour créer le PDF rempli.<br>• Le reste va dans Documents. Tu peux toujours corriger avec « Ranger ».</div><div>' + tpl + '</div></div>' +
     '<div class="card col"><h2>Réglages</h2><div class="grid2"><label class="f">Mon nom (CS)<input data-set="nom" value="' + esc(S.set.nom) + '"></label><label class="f">Mon téléphone<input data-set="tel" inputmode="tel" value="' + esc(S.set.tel) + '"></label></div>' +
     '<div class="muted">' + S.chantiers.length + ' chantiers · ' + S.files.length + ' documents · ' + S.protos.length + ' protocoles · ' + est + ' · version ' + VERSION + '</div>' +
-    '<div class="row"><button class="btn" data-act="exportAll">Sauvegarder les protocoles (fichier)</button><button class="btn danger" data-act="wipe">Tout effacer de l’iPad</button></div></div></div>';
+    '<div class="row"><button class="btn" data-act="exportAll">Sauvegarder les protocoles (fichier)</button><button class="btn" data-act="forceUpd">Forcer la mise à jour de l\u2019appli</button><button class="btn danger" data-act="wipe">Tout effacer de l’iPad</button></div></div></div>';
   $('#imp').addEventListener('change', (e) => importFiles(Array.from(e.target.files)));
 }
 async function importFiles(files) {
@@ -766,6 +766,12 @@ async function importXlsx(file) {
   }
   throw new Error('aucun chantier trouvé. Détail : ' + (diag.join(' ; ') || 'aucune feuille'));
 }
+ACT.forceUpd = async () => {
+  toast('Mise à jour de l\u2019appli…');
+  try { const regs = await navigator.serviceWorker.getRegistrations(); for (const r of regs) await r.unregister(); } catch (e) { /* */ }
+  try { for (const k of await caches.keys()) await caches.delete(k); } catch (e) { /* */ }
+  location.replace(location.pathname + '?v=' + Date.now());
+};
 ACT.wipe = async (a, el) => {
   if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.textContent = 'Sûr ? Toucher encore pour TOUT effacer'; return; }
   await DB.clear('files'); await DB.clear('protos'); await DB.clear('kv');
@@ -791,5 +797,5 @@ ACT.exportAll = async () => {
     S.files = await DB.all('files'); S.protos = await DB.all('protos');
   } catch (e) { $('#view').innerHTML = '<div class="card">Erreur au démarrage : ' + esc(e.message) + '</div>'; return; }
   go(S.chantiers.length ? 'chantiers' : 'maj');
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
 })();
