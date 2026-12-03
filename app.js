@@ -1,7 +1,7 @@
 /* Appli Terrain – tableau de suivi, protocoles, documents. Fonctionne hors ligne.
    Toutes les données restent dans l'iPad (IndexedDB). Aucun envoi vers un serveur. */
 'use strict';
-const VERSION = '1.0.2';
+const VERSION = '1.0.3';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -738,7 +738,11 @@ async function importXlsx(file) {
       }
       if ((m.Designation != null || m.NoChantier != null) && hit >= 3) { hr = r; map = m; }
     }
-    if (hr < 0) { diag.push(sn + ' : en-têtes non trouvés'); continue; }
+    if (hr < 0) {
+      const seen = [];
+      for (let r = rg.s.r; r <= Math.min(rg.e.r, rg.s.r + 2); r++) for (let c = rg.s.c; c <= Math.min(rg.e.c, rg.s.c + 5); c++) { const t = cellTxt(ws[XLSX.utils.encode_cell({ r, c })]); if (t) seen.push(XLSX.utils.encode_cell({ r, c }) + '=' + t.slice(0, 18)); }
+      diag.push(sn + ' : en-têtes non trouvés (plage ' + ws['!ref'] + ', début : ' + (seen.join(' | ') || 'rien') + ')'); continue;
+    }
     const out = [];
     for (let r = hr + 1; r <= rg.e.r; r++) {
       const o = {}; let any = false;
