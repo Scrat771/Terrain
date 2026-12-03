@@ -1,7 +1,7 @@
 /* Appli Terrain – tableau de suivi, protocoles, documents. Fonctionne hors ligne.
    Toutes les données restent dans l'iPad (IndexedDB). Aucun envoi vers un serveur. */
 'use strict';
-const VERSION = '1.0.3';
+const VERSION = '1.0.4';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -718,6 +718,15 @@ function cellTxt(c) {
 async function importXlsx(file) {
   const buf = new Uint8Array(await file.arrayBuffer());
   if (!buf.length) throw new Error('le fichier est vide (pas encore téléchargé de OneDrive ? ouvre-le une fois dans l’app OneDrive puis réessaie)');
+  const isZip = buf[0] === 0x50 && buf[1] === 0x4b, isCfb = buf[0] === 0xd0 && buf[1] === 0xcf && buf[2] === 0x11 && buf[3] === 0xe0;
+  if (isCfb) {
+    const txt = new TextDecoder('utf-16le').decode(buf.slice(0, Math.min(buf.length, 400000)));
+    if (/EncryptedPackage|DataSpaces|DRMEncrypted/.test(txt)) throw new Error('ce fichier est PROTÉGÉ (étiquette de confidentialité / chiffrement de l\u2019entreprise). L\u2019appli ne peut pas l\u2019ouvrir. Il faut une copie non protégée (voir message de Claude).');
+  }
+  if (!isZip && !isCfb) {
+    const head = new TextDecoder().decode(buf.slice(0, 120)).replace(/[^\x20-\x7e\u00a0-\u024f]/g, '·');
+    throw new Error('ce n\u2019est pas un vrai fichier Excel (début : « ' + head.slice(0, 80) + ' », ' + buf.length + ' octets)');
+  }
   const wb = XLSX.read(buf, { type: 'array', cellDates: false, cellText: true });
   const n2 = (s) => norm(s).replace(/ /g, '');
   const byKey = {}, byLab = {};
