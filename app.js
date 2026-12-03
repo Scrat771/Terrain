@@ -1,7 +1,7 @@
 /* Appli Terrain – tableau de suivi, protocoles, documents. Fonctionne hors ligne.
    Toutes les données restent dans l'iPad (IndexedDB). Aucun envoi vers un serveur. */
 'use strict';
-const VERSION = '1.0.5';
+const VERSION = '1.0.6';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -723,6 +723,7 @@ async function importXlsx(file) {
     const txt = new TextDecoder('utf-16le').decode(buf.slice(0, Math.min(buf.length, 400000)));
     if (/EncryptedPackage|DataSpaces|DRMEncrypted/.test(txt)) throw new Error('ce fichier est PROTÉGÉ (étiquette de confidentialité / chiffrement de l\u2019entreprise). L\u2019appli ne peut pas l\u2019ouvrir. Il faut une copie non protégée (voir message de Claude).');
   }
+  if (new TextDecoder().decode(buf.slice(0, 64)).includes('MSMAMARPCRYPT')) throw new Error('ce fichier est PROTÉGÉ par l\u2019entreprise (Intune). L\u2019appli n\u2019a pas le droit de l\u2019ouvrir : c\u2019est voulu par l\u2019informatique. Voir le message de Claude.');
   if (!isZip && !isCfb) {
     const head = new TextDecoder().decode(buf.slice(0, 120)).replace(/[^\x20-\x7e\u00a0-\u024f]/g, '·');
     throw new Error('ce n\u2019est pas un vrai fichier Excel (début : « ' + head.slice(0, 80) + ' », ' + buf.length + ' octets)');

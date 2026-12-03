@@ -1,4 +1,4 @@
-const CACHE = 'terrain-v1.0.5';
+const CACHE = 'terrain-v1.0.6';
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'protocoles.json', 'gabarits.json', 'manifest.json', 'icon-192.png', 'icon-512.png',
   'lib/pdf-lib.min.js', 'lib/xlsx.full.min.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
