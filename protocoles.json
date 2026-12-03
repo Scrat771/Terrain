@@ -1,0 +1,758 @@
+{
+ "version": 1,
+ "source": "check-lists reçues le 03.12.2026",
+ "formulaires": [
+  {
+   "code": "F-SV 0040",
+   "titre": "Interdictions de voie, AV",
+   "version": "27.02.2025",
+   "entete": [
+    "Date",
+    "Nom",
+    "Téléphone",
+    "TC secteur d'annonce",
+    "Chef circulation",
+    "Heure",
+    "DET (numéro)",
+    "Localisation du chantier (entre et entre à)",
+    "Endroit km / du km… au km…",
+    "Genre de travaux"
+   ],
+   "ligne": {
+    "titre": "Lieu, gare, n° voie, n° AV",
+    "etapes": [
+     {
+      "label": "Demande de l'interdiction",
+      "type": "heure",
+      "qui": [
+       "CC",
+       "CS"
+      ],
+      "extra": [
+       {
+        "label": "De … à …",
+        "type": "de_a"
+       }
+      ]
+     },
+     {
+      "label": "Confirmation de l'interdiction",
+      "type": "heure",
+      "qui": [
+       "CC",
+       "CS"
+      ]
+     },
+     {
+      "label": "Annonce praticable",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CC"
+      ]
+     },
+     {
+      "label": "Remarques",
+      "type": "heure_texte"
+     }
+    ]
+   },
+   "lignes_max": 9,
+   "fin": [
+    {
+     "label": "Annonce fin de chantier",
+     "type": "heure",
+     "qui": [
+      "CC",
+      "CS"
+     ]
+    }
+   ],
+   "note": "Pour le verrouillage des AV : check-list F-SV 0042"
+  },
+  {
+   "code": "F-SV 0041",
+   "titre": "Interdictions de voie, AV, gare avec signaux d'arrêt",
+   "version": "27.02.2025",
+   "entete": [
+    "Date",
+    "Nom",
+    "Téléphone",
+    "TC secteur d'annonce",
+    "Chef circulation",
+    "Heure",
+    "DET (numéro)",
+    "Localisation du chantier (entre et entre à)",
+    "Endroit km / du km… au km…",
+    "Genre de travaux"
+   ],
+   "ligne": {
+    "titre": "Lieu, n° AV",
+    "etapes": [
+     {
+      "label": "Demande de l'interdiction",
+      "type": "heure",
+      "qui": [
+       "CC",
+       "CS"
+      ],
+      "extra": [
+       {
+        "label": "De … à …",
+        "type": "de_a"
+       }
+      ]
+     },
+     {
+      "label": "Confirmation de l'interdiction",
+      "type": "heure",
+      "qui": [
+       "CC",
+       "CS"
+      ]
+     },
+     {
+      "label": "Signal d'arrêt 1",
+      "type": "champs",
+      "champs": [
+       "Lieu / km",
+       "Mis par",
+       "Retiré par"
+      ]
+     },
+     {
+      "label": "Signal d'arrêt 2",
+      "type": "champs",
+      "champs": [
+       "Lieu / km",
+       "Mis par",
+       "Retiré par"
+      ]
+     },
+     {
+      "label": "Contrôle avant mise en voie praticable",
+      "type": "cases",
+      "cases": [
+       "Voies et ses abords",
+       "LC enclenchées",
+       "Signaux d'arrêt"
+      ]
+     },
+     {
+      "label": "Annonce praticable",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CC"
+      ]
+     },
+     {
+      "label": "Remarques",
+      "type": "heure_texte"
+     }
+    ]
+   },
+   "lignes_max": 4,
+   "note": "Parcours sur voie interdite avec aiguilles centralisées / signaux nains : check-list F-SV 0045"
+  },
+  {
+   "code": "F-SV 0042",
+   "titre": "Interdictions des appareils de voie et demandes de verrouillage",
+   "version": "27.02.2025",
+   "entete": [
+    "Date",
+    "Nom",
+    "Téléphone",
+    "TC secteur d'annonce",
+    "Chef circulation",
+    "Heure",
+    "DET (numéro)",
+    "Localisation du chantier (entre et entre à)",
+    "Endroit km / du km… au km…",
+    "Genre de travaux"
+   ],
+   "ligne": {
+    "titre": "Lieu, n° AV, n° voie",
+    "etapes": [
+     {
+      "label": "Demande de l'interdiction",
+      "type": "heure",
+      "qui": [
+       "CC",
+       "CS"
+      ],
+      "extra": [
+       {
+        "label": "De … à …",
+        "type": "de_a"
+       }
+      ]
+     },
+     {
+      "label": "Confirmation de l'interdiction",
+      "type": "heure",
+      "qui": [
+       "CC",
+       "CS"
+      ]
+     },
+     {
+      "label": "Verrouillage / canceller",
+      "type": "heure",
+      "qui": [
+       "CC",
+       "CS"
+      ]
+     },
+     {
+      "label": "Déverrouillage / dé-canceller",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CC"
+      ]
+     },
+     {
+      "label": "Annonce praticable",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CC"
+      ]
+     },
+     {
+      "label": "Remarques",
+      "type": "heure_texte"
+     }
+    ]
+   },
+   "lignes_max": 6
+  },
+  {
+   "code": "F-SV 0043",
+   "titre": "Déclenchement de la ligne de contact",
+   "version": "05.12.2025",
+   "entete": [
+    "Date",
+    "Nom",
+    "Téléphone",
+    "TC secteur d'annonce",
+    "Chef circulation",
+    "Heure",
+    "DET (numéro)",
+    "Index du schéma L.C",
+    "Index de la modification L.C",
+    "Localisation du chantier (entre et entre à)",
+    "Endroit km / du km… au km…",
+    "Genre de travaux"
+   ],
+   "ligne": {
+    "titre": "Lieu, n° interrupteur",
+    "etapes": [
+     {
+      "label": "Demande de la protection électrique",
+      "type": "heure",
+      "qui": [
+       "CC",
+       "CS"
+      ]
+     },
+     {
+      "label": "Confirmation de la protection électrique",
+      "type": "heure",
+      "qui": [
+       "CC",
+       "CS"
+      ]
+     },
+     {
+      "label": "Demande du déclenchement",
+      "type": "heure",
+      "qui": [
+       "CC",
+       "CS"
+      ]
+     },
+     {
+      "label": "Confirmation du déclenchement",
+      "type": "heure",
+      "qui": [
+       "CC",
+       "CS"
+      ]
+     },
+     {
+      "label": "Mot de passe",
+      "type": "heure_texte",
+      "qui": [
+       "CC",
+       "CS"
+      ]
+     },
+     {
+      "label": "Vérification absence de tension + mise à terre",
+      "type": "case"
+     },
+     {
+      "label": "Mise à terre retirée",
+      "type": "case"
+     },
+     {
+      "label": "Index du schéma L.C",
+      "type": "heure_texte",
+      "qui": [
+       "CS",
+       "CC"
+      ]
+     },
+     {
+      "label": "Demande du réenclenchement",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CC"
+      ]
+     },
+     {
+      "label": "Mot de passe",
+      "type": "heure_texte",
+      "qui": [
+       "CS",
+       "CC"
+      ]
+     },
+     {
+      "label": "Suppression de la protection électrique",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CC"
+      ]
+     }
+    ]
+   },
+   "lignes_max": 8,
+   "note": "Interdiction et voie praticable : check-list F-SV 0041"
+  },
+  {
+   "code": "F-SV 0044",
+   "titre": "Contrôle des mouvements de manœuvre sur voies interdites",
+   "version": "07.11.2024",
+   "entete": [
+    "Date",
+    "DET (numéro)"
+   ],
+   "ligne": {
+    "titre": "Désignation manœuvre",
+    "etapes": [
+     {
+      "label": "Voie interdite",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CVM"
+      ],
+      "extra": [
+       {
+        "label": "Du … au …",
+        "type": "de_a"
+       }
+      ]
+     },
+     {
+      "label": "LC enclenchée",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CVM"
+      ]
+     },
+     {
+      "label": "LC déclenchée",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CVM"
+      ]
+     },
+     {
+      "label": "Autorisation d'entrée",
+      "type": "heure",
+      "qui": [
+       "CC",
+       "CS"
+      ],
+      "extra": [
+       {
+        "label": "Lieu",
+        "type": "texte"
+       }
+      ]
+     },
+     {
+      "label": "Autorisation d'enrailler",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CVM"
+      ],
+      "extra": [
+       {
+        "label": "Lieu",
+        "type": "texte"
+       }
+      ]
+     },
+     {
+      "label": "Annonce de sortie",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CVM"
+      ],
+      "extra": [
+       {
+        "label": "Lieu",
+        "type": "texte"
+       }
+      ]
+     },
+     {
+      "label": "Garage lieu",
+      "type": "heure",
+      "qui": [
+       "CVM",
+       "CS"
+      ],
+      "extra": [
+       {
+        "label": "Lieu",
+        "type": "texte"
+       }
+      ]
+     },
+     {
+      "label": "Déraillement",
+      "type": "heure",
+      "qui": [
+       "CVM",
+       "CS"
+      ],
+      "extra": [
+       {
+        "label": "Lieu",
+        "type": "texte"
+       }
+      ]
+     },
+     {
+      "label": "Communication",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CVM",
+       "CC"
+      ]
+     }
+    ]
+   },
+   "lignes_max": 10,
+   "note": "Interdiction et voie praticable : check-list F-SV 0041"
+  },
+  {
+   "code": "F-SV 0045",
+   "titre": "Franchissement d'aiguilles centralisées / signaux nains à l'arrêt des voies interdites",
+   "version": "07.11.2024",
+   "entete": [
+    "Date",
+    "Nom",
+    "Téléphone",
+    "TC secteur d'annonce",
+    "Chef circulation",
+    "Heure",
+    "DET (numéro)",
+    "Localisation du chantier (entre et entre à)",
+    "Endroit km / du km… au km…",
+    "Genre de travaux"
+   ],
+   "ligne": {
+    "titre": "Parcours",
+    "champs_ligne": [
+     "Lieu, point d'arrêt limite A",
+     "Parcours de … à …",
+     "Lieu, point d'arrêt limite B"
+    ],
+    "etapes": [
+     {
+      "label": "Demande de parcours",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CC"
+      ]
+     },
+     {
+      "label": "Confirmation parcours",
+      "type": "heure",
+      "qui": [
+       "CC",
+       "CS"
+      ]
+     },
+     {
+      "label": "Pose signaux d'arrêt + nom",
+      "type": "cases_heure",
+      "cases": [
+       "A",
+       "B"
+      ]
+     },
+     {
+      "label": "Annonce de parcours",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CVM"
+      ]
+     },
+     {
+      "label": "Annonce suppression de parcours",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CVM"
+      ]
+     },
+     {
+      "label": "Enlèvement signaux d'arrêt + nom",
+      "type": "cases_heure",
+      "cases": [
+       "A",
+       "B"
+      ]
+     },
+     {
+      "label": "Suppression parcours",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "CC"
+      ]
+     }
+    ]
+   },
+   "lignes_max": 8,
+   "aide": "Alphabet d'épellation international (Alpha, Bravo, Charlie…)"
+  },
+  {
+   "code": "F-SV 0046 (1/2)",
+   "titre": "Annonces et contrôle des mouvements de manœuvre coordinateur – CS",
+   "version": "11.07.2025",
+   "entete": [
+    "Date",
+    "DET"
+   ],
+   "tableau_chantiers": {
+    "chantiers": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "colonnes": [
+     "CS",
+     "Voie",
+     "Lieu du … au …",
+     "Communication (heure)",
+     "Annonce (heure)",
+     "Fin de chantier (heure)"
+    ]
+   },
+   "ligne": {
+    "titre": "Lieu",
+    "champs_ligne": [
+     "Chantiers concernés (A–F)"
+    ],
+    "etapes": [
+     {
+      "label": "Demande de l'interdiction",
+      "type": "heure",
+      "qui": [
+       "COC",
+       "CS"
+      ],
+      "extra": [
+       {
+        "label": "De … à …",
+        "type": "de_a"
+       }
+      ]
+     },
+     {
+      "label": "Confirmation voie interdite",
+      "type": "heure",
+      "qui": [
+       "COC",
+       "CS"
+      ]
+     },
+     {
+      "label": "L.C déclenchée",
+      "type": "heure",
+      "qui": [
+       "COC",
+       "CS"
+      ]
+     },
+     {
+      "label": "L.C réenclenchée",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "COC"
+      ]
+     },
+     {
+      "label": "Annonce de la voie praticable",
+      "type": "heure",
+      "qui": [
+       "CS",
+       "COC"
+      ]
+     },
+     {
+      "label": "Remarque",
+      "type": "heure_texte"
+     }
+    ]
+   },
+   "lignes_max": 12
+  },
+  {
+   "code": "F-SV 0046 (2/2)",
+   "titre": "Mouvements de manœuvre coordinateur – CS (suite)",
+   "version": "11.07.2025",
+   "entete": [
+    "Date",
+    "DET"
+   ],
+   "ligne": {
+    "titre": "Désignation MVM",
+    "champs_ligne": [
+     "CVM",
+     "Téléphone",
+     "Parcours de … à …",
+     "Chantiers concernés (A–F)"
+    ],
+    "etapes": [
+     {
+      "label": "Autorisation chantier A–F",
+      "type": "autorisations",
+      "chantiers": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "qui": [
+       "COC",
+       "CS"
+      ]
+     },
+     {
+      "label": "Autorisation",
+      "type": "heure",
+      "qui": [
+       "COC",
+       "CVM"
+      ]
+     },
+     {
+      "label": "Annonce arrivée",
+      "type": "heure",
+      "qui": [
+       "CVM",
+       "COC"
+      ]
+     },
+     {
+      "label": "Garé / déraillé",
+      "type": "heure",
+      "qui": [
+       "CVM",
+       "COC"
+      ],
+      "extra": [
+       {
+        "label": "Lieu",
+        "type": "texte"
+       }
+      ]
+     }
+    ]
+   },
+   "lignes_max": 6
+  },
+  {
+   "code": "BLOCAGE",
+   "titre": "Blocage giration engins de chantier",
+   "version": "",
+   "entete": [
+    "Chantier",
+    "Chef sécurité"
+   ],
+   "ligne": {
+    "titre": "Machine",
+    "etapes": [
+     {
+      "label": "Date",
+      "type": "date"
+     },
+     {
+      "label": "Machine (immatriculation)",
+      "type": "texte"
+     },
+     {
+      "label": "Machiniste (nom + prénom)",
+      "type": "texte"
+     },
+     {
+      "label": "Visa",
+      "type": "signature"
+     }
+    ]
+   },
+   "lignes_max": 22,
+   "texte": "Le machiniste s'engage par sa signature à mettre les blocages de giration et à les conserver pour toute la durée du travail aux abords des voies."
+  },
+  {
+   "code": "MM95",
+   "titre": "Protocole d'instruction Minimel 95 ZE / KWA",
+   "version": "",
+   "entete": [
+    "Date",
+    "Chantier",
+    "Instruit par",
+    "Personne instruite"
+   ],
+   "checklist": [
+    "1. Description de l'installation (voies, secteur km)",
+    "2. Annonce au chef de circulation nécessaire : Oui / Non",
+    "3. Mise en service du système (ZE / KWA, nombre d'activations noté)",
+    "4. Contrôle du fonctionnement et de la disponibilité",
+    "Clés retirées, appareils verrouillés",
+    "5. Dérangements possibles expliqués (hotline 062 749 07 77)",
+    "6. Autres questions",
+    "7. Instruction et remise des clés confirmées"
+   ],
+   "signatures": [
+    "Instruit par",
+    "Personne instruite"
+   ]
+  }
+ ]
+}
