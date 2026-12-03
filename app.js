@@ -1,7 +1,7 @@
 /* Appli Terrain – tableau de suivi, protocoles, documents. Fonctionne hors ligne.
    Toutes les données restent dans l'iPad (IndexedDB). Aucun envoi vers un serveur. */
 'use strict';
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -663,7 +663,7 @@ async function importFiles(files) {
   const res = []; let nCh = null;
   for (const file of files) {
     const n = file.name;
-    if (/\.xlsx?$/i.test(n)) {
+    if (/\.xls[xm]?$/i.test(n)) {
       try { nCh = await importXlsx(file); res.push({ name: n, info: nCh + ' chantiers chargés' }); } catch (e) { res.push({ name: n, info: 'Erreur : ' + e.message }); }
       continue;
     }
@@ -709,16 +709,49 @@ function guess(name) {
   const cat = /interdiction/.test(n) ? 'Interdictions' : /check|protocole|instruction|minimel/.test(n) ? 'Protocoles et instructions' : /urgence|alarme|secours/.test(n) ? 'Urgence' : 'Documents';
   return { kind: kind || 'doc', key: '', cat };
 }
+const COLS = [['Etat','état'],['NoChantier','n° chantier (tiers)'],['NoDispo','n° dispositif'],['Designation','désignation'],['Type','type'],['Mode','mode de sécurité'],['Troncon','tronçon'],['Du','du (gare / voie / pv)'],['Au','au (gare / voie / pv)'],['KmDu','km du'],['KmAu','km au'],['Intervalle','intervalle (sem. / we)'],['Entreprise','entreprise'],['Commettant','commettant'],['DS','ds'],['NatelDS','natel ds'],['CS','cs'],['TelCS','tél. cs'],['Protecteur','protecteur'],['TelProt','tél. protecteur'],['CTR','ctr'],['TelCTR','tél. ctr'],['Coordinateur','coordinateur'],['Centrale','centrale ce / rtf'],['Debut','début'],['Fin','fin'],['Semaine','semaine'],['JN','j / n'],['Chevauchement','chevauchement (même tronçon)'],['Coordination','coordination'],['DET','n° det'],['Declenchement','déclen- chement'],['InstrDate','date'],['InstrHeure','heure'],['InstrLieu','lieu'],['Remarques','remarques']];
+function cellTxt(c) {
+  if (!c) return '';
+  if (c.t === 'd' || (c.t === 'n' && c.z && /[dmy]/i.test(c.z) && !/h/i.test(c.z))) { const d = c.t === 'd' ? c.v : XLSX.SSF.parse_date_code(c.v); if (d) return c.t === 'd' ? pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear() : pad2(d.d) + '.' + pad2(d.m) + '.' + d.y; }
+  return String(c.w != null ? c.w : c.v != null ? c.v : '').trim();
+}
 async function importXlsx(file) {
-  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: false });
-  let ws = null;
-  for (const n of wb.SheetNames) { const s = wb.Sheets[n]; const r = XLSX.utils.sheet_to_json(s, { header: 1, range: 0 })[0] || []; if (r.includes('NoChantier') || r.includes('Designation')) { ws = s; break; } }
-  if (!ws) ws = wb.Sheets[wb.SheetNames[0]];
-  const rows = XLSX.utils.sheet_to_json(ws, { raw: false, defval: '' });
-  const ch = rows.filter((r) => r.Designation || r.NoChantier || r.NoDispo).map((r) => { const o = {}; Object.keys(r).forEach((k) => { o[k] = String(r[k]).trim(); }); return o; });
-  if (!ch.length) throw new Error('aucun chantier trouvé dans ce fichier');
-  S.chantiers = ch; await DB.put('kv', ch, 'chantiers'); await DB.put('kv', new Date().toISOString(), 'majDate');
-  return ch.length;
+  const buf = new Uint8Array(await file.arrayBuffer());
+  if (!buf.length) throw new Error('le fichier est vide (pas encore téléchargé de OneDrive ? ouvre-le une fois dans l’app OneDrive puis réessaie)');
+  const wb = XLSX.read(buf, { type: 'array', cellDates: false, cellText: true });
+  const n2 = (s) => norm(s).replace(/ /g, '');
+  const byKey = {}, byLab = {};
+  COLS.forEach(([k, l]) => { byKey[n2(k)] = k; byLab[n2(l)] = k; });
+  const diag = [];
+  for (const sn of wb.SheetNames) {
+    const ws = wb.Sheets[sn]; if (!ws['!ref']) { diag.push(sn + ' (vide)'); continue; }
+    const rg = XLSX.utils.decode_range(ws['!ref']);
+    // si la plage déclarée est trop petite, l'élargir aux cellules présentes
+    Object.keys(ws).forEach((a) => { if (a[0] === '!') return; const c = XLSX.utils.decode_cell(a); if (c.r > rg.e.r) rg.e.r = c.r; if (c.c > rg.e.c) rg.e.c = c.c; });
+    let hr = -1, map = {};
+    for (let r = rg.s.r; r <= Math.min(rg.e.r, rg.s.r + 40) && hr < 0; r++) {
+      const m = {}; let hit = 0;
+      for (let c = rg.s.c; c <= Math.min(rg.e.c, 200); c++) {
+        const t = n2(cellTxt(ws[XLSX.utils.encode_cell({ r, c })])); if (!t) continue;
+        const k = byKey[t] || byLab[t];
+        if (k && m[k] == null) { m[k] = c; hit++; }
+      }
+      if ((m.Designation != null || m.NoChantier != null) && hit >= 3) { hr = r; map = m; }
+    }
+    if (hr < 0) { diag.push(sn + ' : en-têtes non trouvés'); continue; }
+    const out = [];
+    for (let r = hr + 1; r <= rg.e.r; r++) {
+      const o = {}; let any = false;
+      for (const k in map) { const v = cellTxt(ws[XLSX.utils.encode_cell({ r, c: map[k] })]); if (v) { o[k] = v; any = true; } }
+      if (any && (o.Designation || o.NoChantier || o.NoDispo)) out.push(o);
+    }
+    if (out.length) {
+      S.chantiers = out; await DB.put('kv', out, 'chantiers'); await DB.put('kv', new Date().toISOString(), 'majDate');
+      return out.length;
+    }
+    diag.push(sn + ' : en-têtes trouvés ligne ' + (hr + 1) + ' mais 0 ligne remplie (plage ' + ws['!ref'] + ')');
+  }
+  throw new Error('aucun chantier trouvé. Détail : ' + (diag.join(' ; ') || 'aucune feuille'));
 }
 ACT.wipe = async (a, el) => {
   if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.textContent = 'Sûr ? Toucher encore pour TOUT effacer'; return; }
