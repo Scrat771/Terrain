@@ -8,6 +8,11 @@ Sans l'accord écrit préalable de l'auteur, il est interdit de le copier, le
 modifier, le distribuer, le publier, le vendre ou d'en faire un logiciel dérivé,
 en tout ou en partie.
 
+Il est également interdit d'utiliser tout ou partie de ce dépôt pour
+entraîner, alimenter ou faire analyser un système d'intelligence artificielle
+(fouille de textes et de données, « text and data mining ») sans l'accord écrit
+de l'auteur.
+
 Seule l'utilisation de l'appli en ligne (https://scrat771.github.io/Terrain/)
 par les personnes autorisées par l'auteur est permise.
 
@@ -18,3 +23,5 @@ pdf-lib (MIT), PDF.js (Apache-2.0), SheetJS (Apache-2.0).
 Copyright (c) 2026 Jean-Marc Cudrig. All rights reserved.
 No permission is granted to copy, modify, distribute or reuse this software,
 in whole or in part, without the author's prior written consent.
+Use for training or feeding any AI / machine-learning system (text and data
+mining) is expressly prohibited without the author's prior written consent.

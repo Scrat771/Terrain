@@ -1,0 +1,3 @@
+# © 2026 Jean-Marc Cudrig – Tous droits réservés. Pas d'indexation ni d'usage par l'IA.
+User-agent: *
+Disallow: /
